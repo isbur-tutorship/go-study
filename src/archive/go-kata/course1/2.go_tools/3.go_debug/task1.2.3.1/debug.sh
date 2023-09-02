@@ -1,4 +1,4 @@
 #!/bin/bash
-echo "Debug started…"
+echo "Debug started..."
 dlv debug main.go
 echo "Debug ended."
