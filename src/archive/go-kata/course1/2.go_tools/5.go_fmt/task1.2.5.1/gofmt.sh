@@ -7,4 +7,4 @@ if [ -z "$1" ]; then
 fi
 
 # Форматируем файл
-go fmt main.go
+go fmt $1
