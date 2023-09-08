@@ -8,5 +8,13 @@ var (
 )
 
 func main() {
-    fmt.Println("Hello world!")
+    fmt.Println(name)
+    fmt.Println(surname)
+    fmt.Println(age)
+    fmt.Println(city)
+    
+    fmt.Println(ageInt)
+    fmt.Println(year)
+    fmt.Println(month)
+    fmt.Println(day)
 }
