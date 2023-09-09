@@ -3,8 +3,16 @@ package main
 import "fmt"
 
 var (
-    name, surname, age, city string
-    ageInt, year, month, day int
+    name string
+    surname string
+    age string
+    city string
+)
+var (
+    ageInt int
+    year int 
+    month int
+    day int
 )
 
 func main() {
