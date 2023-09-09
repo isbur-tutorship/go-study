@@ -1,7 +1,5 @@
 package main
 
-import "fmt"
-
 func main(){}
 
 // меняет значение переменной на 20
