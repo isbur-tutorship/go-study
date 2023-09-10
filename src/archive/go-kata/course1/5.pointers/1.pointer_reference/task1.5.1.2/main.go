@@ -3,7 +3,9 @@ package main
 import "fmt"
 
 func main(){
-    fmt.Println(int(5/2), 5/2)
+    a := "abc"
+    ReverseString(&a)
+    fmt.Println(a)
 }
 
 // mutate будет изменять значение переменной a на 42
@@ -14,7 +16,9 @@ func mutate(a *int) {
 // ReverseString будет изменять порядок символов в строке на обратный.
 func ReverseString(str *string) {
     var n int = len(*str)
-    for i := 0; i < int(n / 2); i++ {
-        
+    var newStr string
+    for i := 0; i < n; i++ {
+        newStr += string((*str)[n-i-1])
     }
+    *str = newStr
 }
