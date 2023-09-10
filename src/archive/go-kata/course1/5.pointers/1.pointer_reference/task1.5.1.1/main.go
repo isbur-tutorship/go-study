@@ -1,6 +1,6 @@
 package main
 
-func main() {}
+func main(){}
 
 // Add должна принимать два целых числа и возвращать указатель на результат их сложения.
 func Add(a, b int) *int {
@@ -22,13 +22,13 @@ func Max(numbers []int) *int {
 // IsPrime должна принимать целое число и возвращать указатель на логическое значение, которое указывает, является ли число простым.
 func IsPrime(number int) *bool {
     var answer bool = true
-    if number <= 2 {
+    if number <= 1 {
         answer = false
         return &answer
     }
-    for i := 2; i*i < number; i++ {
+    for i := 2; i*i <= number; i++ {
         if float64(number) / float64(i) -
-        float64(number / i) > 0{
+        float64(number / i) == 0{
             answer = false
             return &answer
         }
