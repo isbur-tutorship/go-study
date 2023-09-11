@@ -1,8 +1,8 @@
 package main
 
 import (
-    "unsafe" 
-    "fmt"
+    "fmt" 
+    "unsafe"
 )
 
 func main() {
