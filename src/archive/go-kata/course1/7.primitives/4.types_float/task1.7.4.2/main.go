@@ -2,10 +2,13 @@ package main
 
 import (
     "github.com/mattevans/dinero"
+    "fmt"
     "time"
 )
 
-func main() {}
+func main() {
+    fmt.Println(currencyPairRate("USD", "EUR", 100.0))
+}
 
 
 func currencyPairRate(from, to string, amount float64) float64 {
@@ -15,5 +18,5 @@ func currencyPairRate(from, to string, amount float64) float64 {
         20*time.Minute,
     )
     ratePtr, _ := client.Rates.Get(to)
-    return amount * *ratePtr
+    return amount * (*ratePtr)
 }
