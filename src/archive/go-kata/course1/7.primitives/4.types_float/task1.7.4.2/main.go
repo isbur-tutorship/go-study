@@ -17,6 +17,9 @@ func currencyPairRate(from, to string, amount float64) float64 {
         from,
         20*time.Minute,
     )
-    ratePtr, _ := client.Rates.Get(to)
-    return amount * (*ratePtr)
+    ratePtr, err := client.Rates.Get(to)
+    if err != nil {
+        fmt.Println("Something went wrong")
+    }
+    return amount * *ratePtr
 }
