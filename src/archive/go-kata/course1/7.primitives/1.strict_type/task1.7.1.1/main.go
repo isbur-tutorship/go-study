@@ -2,25 +2,23 @@ package main
 
 import "fmt"
 
-type Person = struct {
-    name string
-    age uint8
-    city string
-}
-
 func main() {
-    var current Person
+    var (
+        name string
+        age uint8
+        city string
+    )
     
     fmt.Print("Введите ваше имя: ")
-    fmt.Scanln(&current.name)
+    fmt.Scanln(&name)
     fmt.Print("Введите ваш возраст: ")
-    fmt.Scanln(&current.age)
+    fmt.Scanln(&age)
     fmt.Print("Введите ваш город: ")
-    fmt.Scanln(&current.city)
+    fmt.Scanln(&city)
 
-    fmt.Println("Имя:", current.name)
-    fmt.Println("Возраст:", current.age)
-    fmt.Println("Город:", current.city)
+    fmt.Println("Имя:", name)
+    fmt.Println("Возраст:", age)
+    fmt.Println("Город:", city)
     
 }
 
