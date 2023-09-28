@@ -13,9 +13,9 @@ func main() {
 
 func binaryStringToFloat(binary string) float32 {
     var number uint32
-    var t int64
+    var t uint64
     // Преобразование строки в двоичной системе в целочисленное представление
-    t, err := strconv.ParseInt(binary, 2, 32)
+    t, err := strconv.ParseUint(binary, 2, 32)
     if err != nil {
         fmt.Println("Please check your input")
         return float32(math.NaN())
