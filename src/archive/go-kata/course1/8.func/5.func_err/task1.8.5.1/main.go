@@ -2,12 +2,14 @@ package main
 
 import (
     "errors"
+    "fmt"
     "strconv"
 )
 
 func main() {}
 
 func CalculatePercentageChange(initialValue, finalValue string) (float64, error) {
+    fmt.Print(initialValue, finalValue)
     initialValueFloat64, err := strconv.ParseFloat(initialValue, 64)
     if err != nil {
         return 0, err
