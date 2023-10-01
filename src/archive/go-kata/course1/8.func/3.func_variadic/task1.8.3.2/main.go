@@ -20,6 +20,6 @@ func ConcatenateStrings(sep string, strs ...string) string {
     }
     return fmt.Sprint(
         "even: ", strings.Join(even, sep),
-        " odd: ", strings.Join(odd, sep),
+        ", odd: ", strings.Join(odd, sep),
     )
 }
