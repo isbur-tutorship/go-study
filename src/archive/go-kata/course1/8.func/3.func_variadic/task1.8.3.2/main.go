@@ -19,7 +19,7 @@ func ConcatenateStrings(sep string, strs ...string) string {
         }
     }
     return fmt.Sprint(
-        len(even), ": ", strings.Join(even, sep),
-        " ", len(odd), ": ", strings.Join(odd, sep),
+        "even: ", strings.Join(even, sep),
+        " odd: ", strings.Join(odd, sep),
     )
 }
