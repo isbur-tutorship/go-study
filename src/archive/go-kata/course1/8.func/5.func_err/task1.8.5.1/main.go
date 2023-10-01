@@ -16,7 +16,7 @@ func CalculatePercentageChange(initialValue, finalValue string) (float64, error)
     if err != nil {
         return 0, err
     }
-    if initialValueFloat64 == 0 {
+    if initialValueFloat64 < 1e-4 {
         return 0, errors.New("Division by zero")
     }
     return ((finalValueFloat64 / initialValueFloat64) - 1) * 100, nil
