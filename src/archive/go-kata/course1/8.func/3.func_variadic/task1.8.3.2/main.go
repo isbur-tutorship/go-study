@@ -18,6 +18,7 @@ func ConcatenateStrings(sep string, strs ...string) string {
             odd = append(odd, s)
         }
     }
+    _ = strings.TrimSuffix("", "")
     return fmt.Sprint(
         "even: ", strings.Join(even, sep),
         ", odd: ", strings.Join(odd, sep),
