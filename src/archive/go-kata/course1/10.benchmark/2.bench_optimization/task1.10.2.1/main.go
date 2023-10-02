@@ -6,7 +6,7 @@ import(
 
 func main() {}
 
-func fibonacciDP(n int) int {
+func FibonacciDP(n int) int {
     if n <= 1 {
         return n
     }
@@ -19,7 +19,7 @@ func fibonacciDP(n int) int {
     return fib[n]
 }
 
-func fibonacciFormula(n int) int {
+func FibonacciBinet(n int) int {
     phi := (1 + math.Sqrt(5)) / 2
     return int(math.Round(math.Pow(phi, float64(n)) / math.Sqrt(5)))
 }
