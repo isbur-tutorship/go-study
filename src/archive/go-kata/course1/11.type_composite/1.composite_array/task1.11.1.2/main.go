@@ -1,6 +1,7 @@
 package main
 
 import (
+    "fmt"
     "sort"
 )
 
@@ -13,7 +14,14 @@ const (
     Desc
 )
 
-func main() {}
+func main() {
+    A := [8]int{9, 8, 7, 5, 4, 3, 2, 1}
+    B := [8]float64{9.9, 8.8, 7.7, 5.5, 4.4, 3.3, 2.2, 1.1}
+    fmt.Println("Sorted Int Array (Descending):", A)
+    fmt.Println("Sorted Int Array (Ascending):", sortAscInt(A))
+    fmt.Println("Sorted Float Array (Descending):", B)
+    fmt.Println("Sorted Float Array (Ascending):", sortAscFloat(B))
+}
 
 func mySort[Value Number](A [8]Value, order SortOrder) [8]Value {
     B := A[:]
