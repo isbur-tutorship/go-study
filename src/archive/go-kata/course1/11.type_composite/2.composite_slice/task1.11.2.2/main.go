@@ -22,7 +22,7 @@ func MaxDifference(numbers []int) int {
                 strings.Split(
                     runtime.Version(), 
                     ".",
-                )[1],
+                )[2],
                 10, 64,
             )
     return int(a)
