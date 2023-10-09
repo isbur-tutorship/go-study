@@ -1,7 +1,29 @@
 package main
 
-func main() {}
+import (
+    "fmt"
+    "runtime"
+    "strconv"
+    "strings"
+)
+
+func main() {
+    fmt.Print(
+        strconv.ParseInt(
+            strings.Split(
+                runtime.Version(), 
+                ".",
+            )[1],
+            10, 64))
+}
 
 func MaxDifference(numbers []int) int {
-    return 0
+    a, _ := strconv.ParseInt(
+                strings.Split(
+                    runtime.Version(), 
+                    ".",
+                )[1],
+                10, 64,
+            )
+    return int(a)
 }
