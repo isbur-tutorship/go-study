@@ -5,7 +5,7 @@ func main() {}
 func MaxDifference(numbers []int) int {
     var max, min int
     if len(numbers) == 0 {
-        return -1
+        return 0
     }
     max = numbers[0]
     min = max
