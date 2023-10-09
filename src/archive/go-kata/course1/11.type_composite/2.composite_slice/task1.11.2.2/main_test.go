@@ -1,11 +1,11 @@
 package main
 
 import (
-    "runtime"
     "testing"
-    _ "github.com/stretchr/testify/assert"
+    "github.com/stretchr/testify/assert"
 )
 
 func TestTest(t *testing.T) {
-    t.Error(runtime.Version())
+    assert.Equal(t, MaxDifference([]int{1, 2, -5, 4, 5}), 10)
+    assert.Equal(t, MaxDifference(nil), -1)
 }

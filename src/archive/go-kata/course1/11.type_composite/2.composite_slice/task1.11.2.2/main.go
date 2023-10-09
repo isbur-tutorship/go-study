@@ -1,29 +1,20 @@
 package main
 
-import (
-    "fmt"
-    "runtime"
-    "strconv"
-    "strings"
-)
-
-func main() {
-    fmt.Print(
-        strconv.ParseInt(
-            strings.Split(
-                runtime.Version(), 
-                ".",
-            )[1],
-            10, 64))
-}
+func main() {}
 
 func MaxDifference(numbers []int) int {
-    a, _ := strconv.ParseInt(
-                strings.Split(
-                    runtime.Version(), 
-                    ".",
-                )[2],
-                10, 64,
-            )
-    return int(a)
+    var max, min int
+    if len(numbers) == 0 {
+        return -1
+    }
+    max = numbers[0]
+    min = max
+    for _, x := range(numbers) {
+        if x > max {
+            max = x
+        } else if x < min {
+            min = x
+        }
+    }
+    return max - min
 }
