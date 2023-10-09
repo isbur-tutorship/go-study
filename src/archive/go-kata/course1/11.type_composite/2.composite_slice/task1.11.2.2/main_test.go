@@ -1,10 +1,11 @@
 package main
 
 import (
+    "runtime"
     "testing"
-    "github.com/stretchr/testify/assert"
+    _ "github.com/stretchr/testify/assert"
 )
 
-func Test(t *testing.T) {
-    
+func TestTest(t *testing.T) {
+    t.Error(runtime.Version())
 }

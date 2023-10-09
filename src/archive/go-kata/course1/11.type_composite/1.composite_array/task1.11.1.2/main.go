@@ -22,7 +22,6 @@ func main() {
     fmt.Println("Sorted Int Array (Ascending):", sortAscInt(A))
     fmt.Println("Sorted Float Array (Descending):", B)
     fmt.Println("Sorted Float Array (Ascending):", sortAscFloat(B))
-    fmt.Println(runtime.Version())
 }
 
 func mySort[Value Number](A [8]Value, order SortOrder) [8]Value {
