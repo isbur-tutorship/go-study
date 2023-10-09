@@ -1,6 +1,12 @@
 package main
 
-func main() {}
+import "fmt"
+
+func main() {
+	numbers := []int{1, 2, 3, 4, 5, 4, 3, 2, 1}
+	singleNumber := findSingleNumber(numbers)
+	fmt.Println(singleNumber) // 5
+}
 
 func bitwiseXOR(n, res int) int {
     return n ^ res
