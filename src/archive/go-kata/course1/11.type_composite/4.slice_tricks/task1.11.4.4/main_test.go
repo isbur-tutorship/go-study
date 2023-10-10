@@ -12,4 +12,6 @@ func TestRemoveIDX(t *testing.T) {
     slice2 := RemoveIDX(slice1, 2)
     assert.Equal(t, slice0_2, slice1)
     assert.Equal(t, slice0, slice2)
+    assert.Equal(t, []int{}, RemoveIDX([]int{}, 4))
+    assert.Equal(t, []int{}, RemoveIDX(slice1, 10))
 }
