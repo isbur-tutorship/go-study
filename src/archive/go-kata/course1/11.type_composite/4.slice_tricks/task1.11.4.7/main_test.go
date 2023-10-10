@@ -10,4 +10,7 @@ func TestPop(t *testing.T) {
     b, C := Pop(A)
     assert.Equal(t, 1, b)
     assert.Equal(t, []int{}, C)
+    b, C = Pop([]int{})
+    assert.Equal(t, 0, b)
+    assert.Equal(t, []int{}, C)
 }
