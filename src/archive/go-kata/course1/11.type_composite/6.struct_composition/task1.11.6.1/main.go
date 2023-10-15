@@ -22,6 +22,8 @@ func (order *Order) RemoveDish(dish Dish) {
         if curdish.Name == dish.Name {
             (*dishes)[i] = (*dishes)[len(*dishes)-1]
             (*dishes)[len(*dishes)-1] = Dish{}
+            (*dishes) = (*dishes)[:len(*dishes)-1]
+            return
         }
     }
 }
