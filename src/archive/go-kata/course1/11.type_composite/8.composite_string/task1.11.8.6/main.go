@@ -18,6 +18,7 @@ func CountVowels(s string) int {
         'я': true,
         'a': true,
         'e': true,
+        'i': true,
         'o': true,
         'u': true,
         'y': true,
