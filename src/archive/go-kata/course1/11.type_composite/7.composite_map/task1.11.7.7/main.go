@@ -10,9 +10,9 @@ func main() {}
 
 func getUniqueUsers(users []User) []User {
     uniqueUsers := make(map[string]*User, len(users))
-    for _, user := range users {
+    for i, user := range users {
         if _, ok := uniqueUsers[user.Nickname]; !ok {
-            uniqueUsers[user.Nickname] = &user
+            uniqueUsers[user.Nickname] = &users[i]
         }
     }
     answer := make([]User, len(uniqueUsers), len(uniqueUsers))
