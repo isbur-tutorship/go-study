@@ -16,6 +16,11 @@ func CountVowels(s string) int {
         'э': true,
         'ю': true,
         'я': true,
+        'a': true,
+        'e': true,
+        'o': true,
+        'u': true,
+        'y': true,
     }
     s = strings.ToLower(s)
     runeSlice := []rune(s)
