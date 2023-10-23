@@ -1,5 +1,6 @@
 package main
 
+import "fmt"
 
 type OrganicWorld interface { 
     Live() 
@@ -67,7 +68,6 @@ type Virus interface {
 }
 
 // AnimalCat Пример реализации интерфейса для животной клетки
-/*
 type AnimalCat struct { 
     AnimalEukaryote 
 }
@@ -121,6 +121,7 @@ func (c *AnimalCell) Divide() Cell {
     return &AnimalCell{} 
 }
 
+/*
 func main() {
     // Пример использования интерфейсов
     var cell Cell = &AnimalCat{
