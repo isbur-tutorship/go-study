@@ -1,8 +1,8 @@
 package main
 
 type TVer interface{
-    switchOFF()
-    switchOn()
+    switchOFF() bool
+    switchOn() bool
     GetStatus() bool
     GetModel() string
 }
@@ -13,12 +13,14 @@ type SamsungTV struct{
     model string
 }
 
-func (s *SamsungTV) switchOFF(){
+func (s *SamsungTV) switchOFF() bool {
     s.status = false
+    return true
 }
 
-func (s *SamsungTV) switchOn() {
+func (s *SamsungTV) switchOn() bool {
     s.status = true
+    return true
 }
 
 func (s *SamsungTV) GetStatus() bool {
@@ -37,12 +39,14 @@ type LgTV struct{
     model string
 }
 
-func (s *LgTV) switchOFF(){
+func (s *LgTV) switchOFF() bool {
     s.status = false
+    return true
 }
 
-func (s *LgTV) switchOn() {
+func (s *LgTV) switchOn() bool {
     s.status = true
+    return true
 }
 
 func (s *LgTV) GetStatus() bool {
