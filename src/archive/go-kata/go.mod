@@ -2,10 +2,8 @@ module go-kata
 
 go 1.19
 
-replace go-kata/task1.12.2.1 v0.0.0 => ./course1/12.package/2.package_local/task1.12.2.1
-
 require(
-    go-kata/task1.12.2.1 v0.0.0
+    go-kata/course1/12.package/2.package_local/task1.12.2.1 v0.0.0
 )
 
 require (
