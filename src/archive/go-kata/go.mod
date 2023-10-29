@@ -2,10 +2,6 @@ module go-kata
 
 go 1.19
 
-require(
-    go-kata/course1/12.package/2.package_local/task1.12.2.1 v0.0.0
-)
-
 require (
 	github.com/brianvoe/gofakeit/v6 v6.23.2
 	github.com/icrowley/fake v0.0.0-20221112152111-d7b7e2276db2
