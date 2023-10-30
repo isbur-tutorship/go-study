@@ -17,3 +17,6 @@ func main() {
     fmt.Println("Min of", x, "and", y, "is", mymath.Min(x, y))
 }
 
+func Abs(x float64) float64 {
+    return mymath.Abs(x)
+}
