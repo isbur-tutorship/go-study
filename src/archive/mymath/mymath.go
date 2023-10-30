@@ -25,3 +25,11 @@ func Max(x, y float64) float64 {
 func Min(x, y float64) float64 {
     return math.Min(x, y)
 }
+
+func Abs(x float64) float64 {
+    return math.Abs(x)
+}
+
+func Yn(a int, b float64) float64 {
+    return math.Yn(a, b)
+}
