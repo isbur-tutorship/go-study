@@ -4,7 +4,7 @@ go 1.19
 
 require (
 	github.com/stretchr/testify v1.8.4
-	gitlab.com/isbur/mymath v0.0.0-20231029144842-08f498345462
+	gitlab.com/isbur/mymath v0.0.0-20231030130151-d63fe5ab8580
 )
 
 require (
