@@ -11,7 +11,7 @@ func GenerateRandomString(length int) string {
     if length < 0 {
         return ""
     }
-    const letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    const letters = "abcdefghijklmnopqrstuvwxyz"
     b := strings.Builder{}
     b.Grow(length)
     for i := 0; i < length; i++ {
