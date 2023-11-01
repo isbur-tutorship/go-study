@@ -9,6 +9,7 @@ require (
 	github.com/mewzax/gocolors v0.0.0-20221019142406-54bd99dc8314
 	github.com/shopspring/decimal v1.3.1
 	github.com/stretchr/testify v1.8.4
+	gitlab.com/isbur/mymath v1.0.0
 )
 
 require (
