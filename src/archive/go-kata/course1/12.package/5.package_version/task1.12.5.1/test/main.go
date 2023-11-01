@@ -2,7 +2,7 @@ package main
 
 import (
     "fmt"
-    "math"
+    _ "math"
     . "gitlab.com/isbur/mymath"
 )
 
