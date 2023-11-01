@@ -15,12 +15,18 @@ type Comment struct {
 
 func FilterComments(users []User) []User {
     for i, user := range users {
-        for j, comment := range user.Comments {
-            if IsBadComment(comment.Message) {
-                users[i].Comments = append(users[i].Comments[:j], users[i].Comments[j+1:]...)
+        comments := make([]Comment, 0)
+        for _, comment := range user.Comments {
+            if !IsBadComment(comment.Message) {
+                comments = append(
+                    comments, 
+                    comment,
+                )
             }
         }
+        users[i].Comments = comments
     }
+    
     return users
 }
 
