@@ -18,7 +18,7 @@ func main() {
     fmt.Println("Min of", x, "and", y, "is", mymath.Min(x, y))
 }
 
-/*
+
 func Sqrt(x float64) float64 {
     return math.Sqrt(x)
 }
@@ -50,4 +50,4 @@ func Abs(x float64) float64 {
 func Yn(a int, b float64) float64 {
     return math.Yn(a, b)
 }
-*/
+
