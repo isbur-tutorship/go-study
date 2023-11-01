@@ -2,13 +2,14 @@ package main
 
 import (
     "fmt"
-    _ "math"
-    . "gitlab.com/isbur/mymath"
+    "math"
+    _ "gitlab.com/isbur/mymath"
 )
 
 func main() {
     x := 4.0
     y := 2.0
+
 
     fmt.Println("Square root of", x, "is", Sqrt(x))
     fmt.Println("Ceil of", x, "is", Ceil(x))
@@ -18,7 +19,7 @@ func main() {
     fmt.Println("Min of", x, "and", y, "is", Min(x, y))
 }
 
-/*
+
 func Sqrt(x float64) float64 {
     return math.Sqrt(x)
 }
@@ -50,4 +51,4 @@ func Abs(x float64) float64 {
 func Yn(a int, b float64) float64 {
     return math.Yn(a, b)
 }
-*/
+
