@@ -1,7 +1,7 @@
 package main
 
 import (
-    . "task1.13.1.1/collection"
+    . "go-kata/course1/13.popular_package/1.package_collection/task1.13.1.1/collection"
 )
 
 /*
