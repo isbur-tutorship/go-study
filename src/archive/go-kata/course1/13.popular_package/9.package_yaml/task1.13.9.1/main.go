@@ -29,7 +29,7 @@ func main() {
         },
     }
     out, _ := getYAML(configs)
-    fmt.Print(out)
+    fmt.Println(out)
 }
 
 func getYAML(data []Config) (string, error) {
