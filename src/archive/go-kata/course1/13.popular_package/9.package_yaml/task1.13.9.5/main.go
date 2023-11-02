@@ -10,12 +10,13 @@ import (
 func main() {}
 
 func unmarshal(data []byte, v interface{}) error {
-    errJSON := json.Unmarshal(data, v)
-    if errJSON == nil {
-        return nil
-    }
+    
     errYAML := yaml.Unmarshal(data, v)
     if errYAML == nil {
+        return nil
+    }
+    errJSON := json.Unmarshal(data, v)
+    if errJSON == nil {
         return nil
     }
     
