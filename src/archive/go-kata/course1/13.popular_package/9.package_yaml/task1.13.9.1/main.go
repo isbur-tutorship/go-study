@@ -22,13 +22,13 @@ type Db struct {
 }
 
 func main() {
-    fmt.Print(`server:
-  port: "8080"
-db:
-  host: "localhost"
-  port: "5432"
-  user: "admin"
-  password: "password123"`)
+    configs := []Config{
+        {
+            Server{"8080"},
+            Db{"localhost", "5432", "admin", "password123"},
+        },
+    }
+    fmt.Print(getYAML(configs))
 }
 
 func getYAML(data []Config) (string, error) {
