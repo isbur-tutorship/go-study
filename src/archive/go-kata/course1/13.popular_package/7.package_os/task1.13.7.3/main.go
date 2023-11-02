@@ -8,10 +8,13 @@ import (
 func main() {}
 
 func ReadString(filePath string) string {
-    file, _ := os.Open(filePath)
-    /*if err != nil {
-        return ""
-    }*/
-    data, _ := io.ReadAll(file)
+    file, err := os.Open(filePath)
+    if err != nil {
+        panic(err)
+    }
+    data, err := io.ReadAll(file)
+    if err != nil {
+        panic(err)
+    }
     return string(data)
 }
