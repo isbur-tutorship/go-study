@@ -10,6 +10,7 @@ require (
 	github.com/shopspring/decimal v1.3.1
 	github.com/stretchr/testify v1.8.4
 	gitlab.com/isbur/mymath v1.0.0
+	gopkg.in/yaml.v2 v2.4.0
 )
 
 require (
