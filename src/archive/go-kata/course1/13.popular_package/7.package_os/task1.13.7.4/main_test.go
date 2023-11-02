@@ -13,6 +13,6 @@ func Test(t *testing.T) {
              fmt.Println("Recovered from panic:", err)   
         }
     }()
-    ExecBin("nonexistent-binary")
+    fmt.Println(ExecBin("nonexistent-binary"))
     
 }
