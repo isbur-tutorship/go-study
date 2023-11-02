@@ -1,6 +1,7 @@
 package main
 
 import (
+    "fmt"
     "os/exec"
 )
 
@@ -12,7 +13,7 @@ func ExecBin(binPath string, args ...string) string {
    
     data, err := cmd.CombinedOutput()
     if err != nil {
-        panic(err)
+        return fmt.Sprint(err)
     }
     
     return string(data)
