@@ -1,35 +1,19 @@
 package main
 
 import (
-    "io"
-    "os"
+    "os/exec"
 )
 
 func main() {}
 
 func ExecBin(binPath string, args ...string) string {
-    old := os.Stdin
-    r, _, err := os.Pipe()
-    if err != nil {
-        return ""
-    }
-    os.Stdin = r
-    
-    proc, err := os.StartProcess(binPath, append([]string{binPath}, args...), &os.ProcAttr{})
-    if err != nil {
-        return ""
-    }
-    _, err = proc.Wait()
-    if err != nil {
-        return ""
-    }
 
-    data, err := io.ReadAll(r)
+    cmd := exec.Command(binPath, args...)
+   
+    data, err := cmd.CombinedOutput()
     if err != nil {
-        return ""
+        panic(err)
     }
-    r.Close()
-    os.Stdin = old
-    return string(data)
     
+    return string(data)
 }
