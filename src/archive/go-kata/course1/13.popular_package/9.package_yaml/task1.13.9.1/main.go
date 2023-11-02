@@ -23,11 +23,7 @@ type Db struct {
 
 func main() {}
 
-func getYAML(data []Config) string {
+func getYAML(data []Config) (string, error) {
     output, err := yaml.Marshal(data)
-    if err != nil {
-        return fmt.Sprint(err)
-    } else {
-        return string(output)
-    }
+    return string(output), err
 }
