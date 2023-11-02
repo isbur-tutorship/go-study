@@ -1,6 +1,7 @@
 package main
 
 import (
+    "fmt"
     "gopkg.in/yaml.v2"
 )
 
@@ -20,7 +21,15 @@ type Db struct {
     Password string `yaml:"password"`
 }
 
-func main() {}
+func main() {
+    fmt.Print(`server:
+  port: "8080"
+db:
+  host: "localhost"
+  port: "5432"
+  user: "admin"
+  password: "password123"`)
+}
 
 func getYAML(data []Config) (string, error) {
     output, err := yaml.Marshal(data)
