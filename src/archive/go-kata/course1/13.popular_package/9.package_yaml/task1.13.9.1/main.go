@@ -28,7 +28,8 @@ func main() {
             Db{"localhost", "5432", "admin", "password123"},
         },
     }
-    fmt.Print(getYAML(configs))
+    out, _ := getYAML(configs)
+    fmt.Print(out)
 }
 
 func getYAML(data []Config) (string, error) {
