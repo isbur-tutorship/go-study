@@ -18,7 +18,7 @@ func connectToDatabase()(*sql.DB, error) {
 }
 
 func CreateUserTable() error {
-    db, err := sql.Open("sqlite3", "users.db")
+    db, err := connectToDatabase()
     if err != nil {
         return err
     }
@@ -38,7 +38,7 @@ func CreateUserTable() error {
 
 
 func InsertUser(user User) error {
-    db, err := sql.Open("sqlite3", "users.db")
+    db, err := connectToDatabase()
     if err != nil {
         return err
     }
@@ -55,7 +55,7 @@ func InsertUser(user User) error {
 
 
 func SelectUser(id int) (User, error) {
-    db, err := sql.Open("sqlite3", "users.db")
+    db, err := connectToDatabase()
     if err != nil {
         return User{}, err
     }
@@ -65,6 +65,7 @@ func SelectUser(id int) (User, error) {
     if err != nil{
         return User{}, err
     }
+    defer rows.Close()
 
     var user User
     for rows.Next() {
@@ -75,7 +76,7 @@ func SelectUser(id int) (User, error) {
 }
 
 func UpdateUser(user User) error {
-    db, err := sql.Open("sqlite3", "users.db")
+    db, err := connectToDatabase()
     if err != nil {
         return err
     }
@@ -89,7 +90,7 @@ func UpdateUser(user User) error {
 }
 
 func DeleteUser(id int) error {
-    db, err := sql.Open("sqlite3", "users.db")
+    db, err := connectToDatabase()
     if err != nil {
         return err
     }
