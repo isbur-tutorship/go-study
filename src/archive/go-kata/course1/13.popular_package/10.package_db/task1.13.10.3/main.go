@@ -78,11 +78,10 @@ func queryBuilder(b any) (User, error) {
     defer rows.Close()
 
     var user User
-    user.Comments = make([]Comment, 1, 1)
-    rows.Scan(&user.ID, &user.Name, &user.Age, &user.Comments[0].ID, &user.Comments[0].Text, &user.Comments[0].UserID)
+    user.Comments = make([]Comment, 0)
     for rows.Next() {
         var comment Comment
-        err := rows.Scan(nil, nil, nil, &comment.ID, &comment.Text, &comment.UserID)
+        err := rows.Scan(&user.ID, &user.Name, &user.Age, &comment.ID, &comment.Text, &comment.UserID)
         if err != nil {
             return User{}, err
         }
