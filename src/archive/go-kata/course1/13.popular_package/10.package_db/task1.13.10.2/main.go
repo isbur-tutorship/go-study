@@ -19,95 +19,78 @@ func connectToDatabase()(*sql.DB, error) {
     return sql.Open("sqlite3", "users.db")
 }
 
-func CreateUserTable() error {
+func execWrapper(query string, args []interface{}) error {
     db, err := connectToDatabase()
     if err != nil {
         return err
     }
     defer db.Close()
 
-    query, _, _ := PrepareQuery("create", "users", User{})
-
-    _, err = db.Exec(query)
-    if err != nil {
-        return err
-    }
-
-    return nil
-}
-
-
-func InsertUser(user User) error {
-    db, err := connectToDatabase()
-    if err != nil {
-        return err
-    }
-    defer db.Close()
-
-    query, args, _ := PrepareQuery("insert", "users", user)
-    
     _, err = db.Exec(query, args...)
-    if err != nil {
-        return err
-    }
-
-    return nil
+    
+    return err
 }
 
-
-func SelectUser(id int) (User, error) {
+func queryWrapper(query string, args []interface{}) ([]User, error) {
     db, err := connectToDatabase()
     if err != nil {
-        return User{}, err
+        return nil, err
     }
     defer db.Close()
 
-    query, args, _ := PrepareQuery("select", "users", User{ID: id})
-    
     rows, err := db.Query(query, args...)
-    if err != nil{
-        return User{}, err
+    if err != nil {
+        return nil, err
     }
     defer rows.Close()
 
-    var user User
+    users := make([]User, 0)
     for rows.Next() {
+        var user User
         err = rows.Scan(&user.ID, &user.Username, &user.Email)
-        return user, err
+        if err != nil {
+            return nil, err
+        }
+        users = append(users, user)
     }
-    return user, err
+    return users, nil
+}
+
+func CreateUserTable() error {
+    query, _, _ := PrepareQuery("create", "users", User{})
+    return execWrapper(query, nil)
+}
+
+func dropTable(table string) error {
+    query := "DROP TABLE " + table + ";"
+    return execWrapper(query, nil)
+}
+
+func InsertUser(user User) error {
+    query, args, _ := PrepareQuery("insert", "users", user)
+    return execWrapper(query, args)
+}
+
+func SelectUser(id int) (User, error) {
+    query, args, _ := PrepareQuery("select", "users", User{ID: id})
+    users, err := queryWrapper(query, args)
+    if err != nil {
+        return User{}, err
+    }
+    if len(users) == 0 {
+        return User{}, errors.New("user not found")
+    }
+    return users[0], nil
 }
 
 func UpdateUser(user User) error {
-    db, err := connectToDatabase()
-    if err != nil {
-        return err
-    }
-    defer db.Close()
-
     query, args, _ := PrepareQuery("update", "users", user)
-    
-    _, err = db.Exec(query, args...)
-    if err != nil {
-        return err
-    }
-    return nil
+    return execWrapper(query, args)
 }
 
 func DeleteUser(id int) error {
-    db, err := connectToDatabase()
-    if err != nil {
-        return err
-    }
-    defer db.Close()
-
     query, args, _ := PrepareQuery("delete", "users", User{ID: id})
-    
-    _, err = db.Exec(query, args...)
-    if err != nil {
-        return err
-    }
-    return nil
+    return execWrapper(query, args)
 }
 
 func PrepareQuery(operation string, table string, user User) (string, []interface{}, error) {
