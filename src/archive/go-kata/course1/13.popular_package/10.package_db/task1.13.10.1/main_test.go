@@ -5,6 +5,15 @@ import (
     _ "github.com/stretchr/testify/assert"
 )
 
-func Test(t *testing.T) {
-    
+func TestConnection(t *testing.T) {
+    db, err := connectToDatabase()
+    if err != nil {
+        t.Error(err)
+    }
+    defer db.Close()
+
+    err = CreateUserTable()
+    if err != nil {
+        t.Error(err)
+    }
 }

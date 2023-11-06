@@ -1,6 +1,7 @@
 package main
 
 import (
+    _ "github.com/mattn/go-sqlite3"
     "database/sql"
 )
 
@@ -43,7 +44,8 @@ func InsertUser(user User) error {
     }
     defer db.Close()
 
-    _, err = db.Exec("INSERT INTO users (id, name, age) VALUES (?, ?, ?)", user.ID, user.Name, user.Age)
+    // _, err = db.Exec("INSERT INTO users (id, name, age) VALUES (?, ?, ?)", user.ID, user.Name, user.Age)
+    _, err = db.Exec("INSERT INTO users (name, age) VALUES (?, ?)", user.Name, user.Age)
     if err != nil {
         return err
     }
