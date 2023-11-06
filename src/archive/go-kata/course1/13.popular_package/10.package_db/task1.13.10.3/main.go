@@ -166,24 +166,22 @@ func ifErrPrint(err error) {
     }
 }
 
-func CreateUserTable() {
-    ifErrPrint(createTable("users"))
+func CreateUserTable() error {
+    return createTable("users")
 }
 
-func InsertUser(user User) {
-    ifErrPrint(execBuilder(PrepareQuery("insert", "users", user)))
+func InsertUser(user User) error {
+    return execBuilder(PrepareQuery("insert", "users", user))
 }
 
-func SelectUser(userID int) User {
-    user, err := queryBuilder(PrepareQuery("select", "users", User{ID: userID}))
-    ifErrPrint(err)
-    return user
+func SelectUser(userID int) (User, error) {
+    return queryBuilder(PrepareQuery("select", "users", User{ID: userID}))
 }
 
-func UpdateUser(user User) {
-    ifErrPrint(execBuilder(PrepareQuery("update", "users", user)))
+func UpdateUser(user User) error {
+    return execBuilder(PrepareQuery("update", "users", user))
 }
 
-func DeleteUser(userID int) {
-    ifErrPrint(execBuilder(PrepareQuery("delete", "users", User{ID: userID})))
+func DeleteUser(userID int) error {
+    return execBuilder(PrepareQuery("delete", "users", User{ID: userID}))
 }
