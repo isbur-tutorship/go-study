@@ -67,6 +67,7 @@ func SelectUser(id int) (User, error) {
     var user User
     for rows.Next() {
         err = rows.Scan(&user.ID, &user.Name, &user.Age)
+        return user, err
     }
     return user, err
 }
