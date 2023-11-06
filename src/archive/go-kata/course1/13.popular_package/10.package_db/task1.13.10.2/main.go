@@ -131,7 +131,7 @@ func PrepareQuery(operation string, table string, user User) (string, []interfac
                 Where(squirrel.Eq{"id": user.ID}).
                 ToSql()
         case "delete":
-            return squirrel.Delete("table").
+            return squirrel.Delete(table).
                 Where(squirrel.Eq{"id": user.ID}).
                 ToSql()
     }
