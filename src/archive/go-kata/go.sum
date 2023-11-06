@@ -26,6 +26,8 @@ github.com/icrowley/fake v0.0.0-20221112152111-d7b7e2276db2 h1:qU3v73XG4QAqCPHA4
 github.com/icrowley/fake v0.0.0-20221112152111-d7b7e2276db2/go.mod h1:dQ6TM/OGAe+cMws81eTe4Btv1dKxfPZ2CX+YaAFAPN4=
 github.com/mattevans/dinero v0.8.0 h1:A0dBxkMFvQVkT0vtGwlqdZxr+qhIXnEPROTwIlxxP2A=
 github.com/mattevans/dinero v0.8.0/go.mod h1:VvvqhIyqyc0gmTGFuKMMdAciFKz0c8jWTXr/9QC7Sv0=
+github.com/mattn/go-sqlite3 v1.14.18 h1:JL0eqdCOq6DJVNPSvArO/bIV9/P7fbGrV00LZHc+5aI=
+github.com/mattn/go-sqlite3 v1.14.18/go.mod h1:2eHXhiwb8IkHr+BDWZGa96P6+rkvnG63S2DGjv9HUNg=
 github.com/mewzax/gocolors v0.0.0-20221019142406-54bd99dc8314 h1:4lImD5fx+IU6e1ZOiZwU2WmhriS93Ke4TTWctF2YPAc=
 github.com/mewzax/gocolors v0.0.0-20221019142406-54bd99dc8314/go.mod h1:QSmM8cwZKcFbg6YJ6CJclkC6E2oDqT33gMfRMY4vBbY=
 github.com/nxadm/tail v1.4.4/go.mod h1:kenIhsEOeOJmVchQTgglprH7qJGnHDVpk1VPCcaMI8A=
