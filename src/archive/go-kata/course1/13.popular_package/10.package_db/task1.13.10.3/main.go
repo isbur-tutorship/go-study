@@ -109,6 +109,7 @@ func queryBuilder(b any) ([]User, error) {
     users := make([]User, 0, 1)
     var prev_user User
     var comment Comment
+    rows.Next()
     rows.Scan(
         &prev_user.ID,
         &prev_user.Name,
@@ -129,6 +130,7 @@ func queryBuilder(b any) ([]User, error) {
             return nil, err
         }
         if cur_user.ID != prev_user.ID {
+            fmt.Println("### REACHED CONDITION:\n", cur_user, prev_user)
             users = append(users, prev_user)
             prev_user = cur_user
             prev_user.Comments = make([]Comment, 0, 1)
