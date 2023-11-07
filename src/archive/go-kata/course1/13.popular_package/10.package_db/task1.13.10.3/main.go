@@ -4,6 +4,7 @@ import (
     "errors"
     "fmt"
     "database/sql"
+    _ "github.com/mattn/go-sqlite3"
     "github.com/Masterminds/squirrel"
 )
 
@@ -39,6 +40,31 @@ func execStringQuery(query string, args []interface{}) error {
     return err
 }
 
+func queryWrapper(query string, args []interface{}) ([]User, error) {
+    db, err := connectToDatabase()
+    if err != nil {
+        return nil, err
+    }
+    defer db.Close()
+
+    rows, err := db.Query(query, args...)
+    if err != nil {
+        return nil, err
+    }
+    defer rows.Close()
+
+    users := make([]User, 0)
+    for rows.Next() {
+        var user User
+        err = rows.Scan(&user.ID, &user.Name, &user.Age)
+        if err != nil {
+            return nil, err
+        }
+        users = append(users, user)
+    }
+    return users, nil
+}
+
 func execBuilder(b any) error {
     db, err := connectToDatabase()
     if err != nil {
@@ -61,10 +87,10 @@ func execBuilder(b any) error {
     }
 }
 
-func queryBuilder(b any) (User, error) {
+func queryBuilder(b any) ([]User, error) {
     db, err := connectToDatabase()
     if err != nil {
-        return User{}, err
+        return nil, err
     }
     defer db.Close()
 
@@ -72,22 +98,33 @@ func queryBuilder(b any) (User, error) {
     switch b.(type) {
         case squirrel.SelectBuilder:
             rows, err =  b.(squirrel.SelectBuilder).RunWith(db).Query()
+            if err != nil {
+                return nil, err
+            }
         default:
-            return User{}, errors.New("Invalid builder")
+            return nil, errors.New("Invalid builder")
     }
     defer rows.Close()
 
-    var user User
-    user.Comments = make([]Comment, 0)
+    users := make([]User, 0, 1)
+    var prev_user User
+    prev_user.Comments = make([]Comment, 0)
     for rows.Next() {
+        var cur_user User
         var comment Comment
-        err := rows.Scan(&user.ID, &user.Name, &user.Age, &comment.ID, &comment.Text, &comment.UserID)
+        err := rows.Scan(&cur_user.ID, &cur_user.Name, &cur_user.Age, &comment.ID, &comment.Text, &comment.UserID)
         if err != nil {
-            return User{}, err
+            return nil, err
         }
-        user.Comments = append(user.Comments, comment)
+        if cur_user.ID != prev_user.ID {
+            users = append(users, prev_user)
+            prev_user = cur_user
+            prev_user.Comments = make([]Comment, 0, 1)
+        } 
+        prev_user.Comments = append(prev_user.Comments, comment)
     }
-    return user, nil
+    users = append(users, prev_user)
+    return users, nil
 }
 
 func createTable(table string) error {
@@ -96,9 +133,14 @@ func createTable(table string) error {
     if err != nil {
         return nil
     }
-    query = "CREATE TABLE IF NOT EXISTS " + table + "_users (id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT, user_id INTEGER)"
+    query = "CREATE TABLE IF NOT EXISTS " + table + "_comments (id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT, user_id INTEGER)"
     err = execStringQuery(query, nil)
     return err
+}
+
+func dropTable(table string) error {
+    query := "DROP TABLE " + table + "; DROP TABLE " + table + "_comments;"
+    return execStringQuery(query, nil)
 }
 
 func PrepareQuery(operation string, table string, user User) any {
@@ -115,7 +157,7 @@ func PrepareQuery(operation string, table string, user User) any {
                     Columns("text", "user_id").
                     Values(comment.Text, comment.UserID).
                     ToSql()
-                builder.Suffix("; " + q, a...)
+                builder = builder.Suffix("; " + q, a...)
             }
             return builder
         case "select":
@@ -142,7 +184,7 @@ func PrepareQuery(operation string, table string, user User) any {
                     Set("user_id", comment.UserID).
                     Where(squirrel.Eq{"id": comment.ID}).
                     ToSql()
-                builder.Suffix("; " + q, a...)
+                builder = builder.Suffix("; " + q, a...)
             }
             return builder
         case "delete":
@@ -152,7 +194,7 @@ func PrepareQuery(operation string, table string, user User) any {
                 q, a, _ := squirrel.Delete(comments_table).
                     Where(squirrel.Eq{"id": comment.ID}).
                     ToSql()
-                builder.Suffix(q, a...)
+                builder = builder.Suffix(q, a...)
             }
             return builder
     }
@@ -174,7 +216,14 @@ func InsertUser(user User) error {
 }
 
 func SelectUser(userID int) (User, error) {
-    return queryBuilder(PrepareQuery("select", "users", User{ID: userID}))
+    users, err := queryBuilder(PrepareQuery("select", "users", User{ID: userID}))
+    if err != nil{
+        return User{}, err
+    }
+    if len(users) == 0 {
+        return User{}, errors.New(fmt.Sprintf("user with id %d not found", userID))
+    }
+    return users[0], nil
 }
 
 func UpdateUser(user User) error {
