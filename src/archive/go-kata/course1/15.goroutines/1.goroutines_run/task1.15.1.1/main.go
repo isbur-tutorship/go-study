@@ -25,6 +25,6 @@ func NotifyOnTimer(timer *time.Timer, stop chan bool) <-chan string {
                 default:
             }
         }
-    }
-    return <-answerch
+    }()
+    return answerch
 }
