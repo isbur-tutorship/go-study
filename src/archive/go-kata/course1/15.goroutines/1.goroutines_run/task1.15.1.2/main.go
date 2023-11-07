@@ -20,6 +20,18 @@ func main() {
 func NotifyEvery(ticker *time.Ticker, d time.Duration, message string) <-chan string {
     timer := time.NewTimer(d)
     answerch := make(chan string)
+
+    go func() {
+        select {
+            case <-ticker.C:
+                answerch <- message
+            case <-timer.C:
+                answerch <- message
+                ticker.Stop()
+                close(answerch)
+        }
+    }()
+    /*
     go func() {
         for {
             <-ticker.C
@@ -32,5 +44,6 @@ func NotifyEvery(ticker *time.Ticker, d time.Duration, message string) <-chan st
         answerch <- message
         close(answerch)
     }()
+    */
     return answerch
 }
