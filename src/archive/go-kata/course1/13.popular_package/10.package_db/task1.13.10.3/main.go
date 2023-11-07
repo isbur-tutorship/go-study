@@ -74,13 +74,13 @@ func execBuilder(b any) error {
 
     switch b.(type) {
         case squirrel.DeleteBuilder:
-            _, err =  b.(squirrel.DeleteBuilder).RunWith(db).Query()
+            _, err =  b.(squirrel.DeleteBuilder).RunWith(db).Exec()
             return err
         case squirrel.UpdateBuilder:
-            _, err =  b.(squirrel.UpdateBuilder).RunWith(db).Query()
+            _, err =  b.(squirrel.UpdateBuilder).RunWith(db).Exec()
             return err
         case squirrel.InsertBuilder:
-            _, err =  b.(squirrel.InsertBuilder).RunWith(db).Query()
+            _, err =  b.(squirrel.InsertBuilder).RunWith(db).Exec()
             return err
         default:
             return errors.New("Invalid builder")
@@ -138,6 +138,9 @@ func queryBuilder(b any) ([]User, error) {
         prev_user.Comments = append(prev_user.Comments, comment)
     }
     users = append(users, prev_user)
+    if users[0].ID == 0 {
+        return nil, nil
+    }
     return users, nil
 }
 
@@ -204,12 +207,14 @@ func PrepareQuery(operation string, table string, user User) any {
         case "delete":
             builder := squirrel.Delete(table).
                 Where(squirrel.Eq{"id": user.ID})
+            /*
             for _, comment := range user.Comments {
                 q, a, _ := squirrel.Delete(comments_table).
                     Where(squirrel.Eq{"id": comment.ID}).
                     ToSql()
                 builder = builder.Suffix(q, a...)
             }
+            */
             return builder
     }
     return nil
