@@ -11,4 +11,5 @@ func Test(t *testing.T) {
     for x := range ch {
         fmt.Println("       ", x)
     }
+    fmt.Println("        ")
 }
