@@ -108,7 +108,19 @@ func queryBuilder(b any) ([]User, error) {
 
     users := make([]User, 0, 1)
     var prev_user User
+    var comment Comment
+    rows.Scan(
+        &prev_user.ID,
+        &prev_user.Name,
+        &prev_user.Age,
+        &comment.ID,
+        &comment.Text,
+        &comment.UserID,
+    )
     prev_user.Comments = make([]Comment, 0)
+    if comment.ID != 0 {
+        prev_user.Comments = append(prev_user.Comments, comment)
+    }
     for rows.Next() {
         var cur_user User
         var comment Comment
