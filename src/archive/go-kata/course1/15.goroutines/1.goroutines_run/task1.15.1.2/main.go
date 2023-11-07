@@ -29,6 +29,7 @@ func NotifyEvery(ticker *time.Ticker, d time.Duration, message string) <-chan st
     go func() {
         <-timer.C
         ticker.Stop()
+        answerch <- message
         close(answerch)
     }()
     return answerch
