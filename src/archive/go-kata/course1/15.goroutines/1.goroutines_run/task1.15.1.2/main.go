@@ -8,7 +8,7 @@ import (
 func main() {
     ticker := time.NewTicker(1 * time.Second)
 
-    data := NotifyEvery(ticker, 5*time.Second, "Таймер сработал")
+    data := NotifyEvery(ticker, 5*time.Second + 50 * time.Millisecond, "Таймер сработал")
 
     for v := range data {
         fmt.Println(v)
