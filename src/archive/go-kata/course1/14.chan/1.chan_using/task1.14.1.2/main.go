@@ -1,6 +1,13 @@
 package main
 
-func main() {}
+import "fmt"
+
+func main() {
+    ch := generateData(10)
+    for x := range ch {
+        fmt.Println(x)
+    }
+}
 
 func generateData(n int) chan int {
     ch := make(chan int)
