@@ -9,6 +9,6 @@ import (
 func Test(t *testing.T) {
     ch := generateData(10)
     for x := range ch {
-        fmt.Println(x)
+        fmt.Println("       ", x)
     }
 }
