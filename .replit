@@ -1,0 +1,32 @@
+# run = ["echo", "You fool!"]
+run = ["go", "run", "main.go"]
+
+entrypoint = "main.go"
+hidden = ["main"]
+# compile = ["go", "build", "-o", "main", "."]
+
+[env]
+MYPATH = "/home/runner/Go-Kata/src/go-kata"
+#### GOPATH = "/home/runner/Go-Kata" # For history only!
+PROJECT_ROOT = "/home/runner/Go-Kata"
+MISCELLANEOUS = "/home/runner/Go-Kata/src/msc"
+A = "/home/runner/Go-Kata/src/msc/.bashrc"
+EMAIL = "isburenkov@gmail.com"
+GIT_ASKPASS = "/home/runner/Go-Kata/src/msc/git_askpass.sh"
+GIT_AUTHOR_NAME = "Igor Gulin-Burenkov"
+GIT_COMMITTER_NAME = "Igor Gulin-Burenkov"
+
+[languages.go]
+pattern = "**/*.go"
+
+[languages.go.languageServer]
+start = "/home/runner/Go-Kata/bin/gopls"
+
+[nix]
+channel = "stable-22_11"
+
+[gitHubImport]
+requiredFiles = [".replit", "replit.nix"]
+
+[deployment]
+run = ["sh", "-c", "go run ."]
