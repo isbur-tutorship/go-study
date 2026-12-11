@@ -1,0 +1,8 @@
+mode: set
+go-kata/course1/10.benchmark/2.bench_optimization/task1.10.2.1/main.go:7.14,7.15 0 1
+go-kata/course1/10.benchmark/2.bench_optimization/task1.10.2.1/main.go:9.29,10.15 1 1
+go-kata/course1/10.benchmark/2.bench_optimization/task1.10.2.1/main.go:13.5,16.29 4 1
+go-kata/course1/10.benchmark/2.bench_optimization/task1.10.2.1/main.go:19.5,19.18 1 1
+go-kata/course1/10.benchmark/2.bench_optimization/task1.10.2.1/main.go:10.15,12.6 1 1
+go-kata/course1/10.benchmark/2.bench_optimization/task1.10.2.1/main.go:16.29,18.6 1 1
+go-kata/course1/10.benchmark/2.bench_optimization/task1.10.2.1/main.go:22.32,25.2 2 1
